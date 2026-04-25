@@ -1,6 +1,3 @@
-Siap brok, ini **README.md full versi final**. Tinggal copy paste ke `README.md`.
-
-````markdown
 # Klasifikasi Buah Orange dan Grapefruit Menggunakan Machine Learning
 
 ## Deskripsi Project
