@@ -1,3 +1,6 @@
+Siap brok, ini **README.md full versi final**. Tinggal copy paste ke `README.md`.
+
+````markdown
 # Klasifikasi Buah Orange dan Grapefruit Menggunakan Machine Learning
 
 ## Deskripsi Project
@@ -10,6 +13,8 @@ Dataset yang digunakan berasal dari Kaggle:
 
 https://www.kaggle.com/datasets/joshmcadams/oranges-vs-grapefruit
 
+---
+
 ## Algoritma yang Digunakan
 
 Pada project ini digunakan tiga algoritma machine learning untuk dibandingkan performanya, yaitu:
@@ -17,6 +22,8 @@ Pada project ini digunakan tiga algoritma machine learning untuk dibandingkan pe
 1. Decision Tree
 2. Naive Bayes
 3. Support Vector Machine
+
+---
 
 ## Struktur Folder
 
@@ -26,6 +33,13 @@ uts-machine-learning/
 ├── dataset/
 │   └── citrus.csv
 │
+├── images/
+│   ├── distribusi-class.png
+│   ├── scatter-diameter-weight.png
+│   ├── correlation-matrix.png
+│   ├── confusion-matrix-best-model.png
+│   └── perbandingan-model.png
+│
 ├── notebook/
 │   └── klasifikasi_jeruk_grapefruit.ipynb
 │
@@ -33,6 +47,8 @@ uts-machine-learning/
 │
 └── requirements.txt
 ````
+
+---
 
 ## Tahapan CRISP-DM
 
@@ -66,47 +82,23 @@ Dataset memiliki kolom target yaitu `name`, yang berisi dua class:
 * Orange
 * Grapefruit
 
-### Visualisasi Data
+### 1.1 Distribusi Class
 
-Pada tahap Data Understanding dilakukan beberapa visualisasi untuk memahami pola data, yaitu:
+Visualisasi distribusi class digunakan untuk melihat jumlah data pada masing-masing class.
 
-* Distribusi class Orange dan Grapefruit
-* Scatter plot persebaran data berdasarkan fitur numerik
-* Heatmap correlation matrix
+![Distribusi Class](images/distribusi-class.png)
 
-Contoh visualisasi yang digunakan:
+### 1.2 Scatter Plot Diameter dan Weight
 
-```python
-sns.countplot(data=df, x='name')
-plt.title('Distribusi Class Orange dan Grapefruit')
-plt.xlabel('Class')
-plt.ylabel('Jumlah Data')
-plt.show()
-```
+Scatter plot digunakan untuk melihat pola persebaran data berdasarkan fitur `diameter` dan `weight`.
 
-```python
-plt.figure(figsize=(8, 6))
-sns.scatterplot(
-    data=df,
-    x='diameter',
-    y='weight',
-    hue='name'
-)
+![Scatter Diameter Weight](images/scatter-diameter-weight.png)
 
-plt.title('Sebaran Data Berdasarkan Diameter dan Weight')
-plt.xlabel('Diameter')
-plt.ylabel('Weight')
-plt.show()
-```
+### 1.3 Correlation Matrix
 
-```python
-plt.figure(figsize=(8, 6))
-sns.heatmap(df.corr(numeric_only=True), annot=True)
-plt.title('Correlation Matrix')
-plt.show()
-```
+Correlation matrix digunakan untuk melihat hubungan antar fitur numerik dalam dataset.
 
-Seluruh hasil visualisasi dapat dilihat pada file notebook.
+![Correlation Matrix](images/correlation-matrix.png)
 
 ---
 
@@ -187,66 +179,27 @@ Metrik evaluasi yang digunakan adalah:
 
 Hasil evaluasi dari ketiga model dibandingkan untuk menentukan model dengan performa terbaik.
 
-### Visualisasi Evaluasi
+### 4.1 Confusion Matrix Model Terbaik
 
-Pada tahap Evaluation dilakukan visualisasi untuk membantu membaca hasil performa model, yaitu:
+Confusion matrix digunakan untuk melihat jumlah prediksi benar dan salah pada model terbaik.
 
-* Confusion Matrix untuk setiap model
-* Grafik perbandingan accuracy antar model
-* Grafik perbandingan accuracy, precision, recall, dan F1-score
+![Confusion Matrix Best Model](images/confusion-matrix-best-model.png)
 
-Contoh visualisasi confusion matrix:
+### 4.2 Perbandingan Performa Model
 
-```python
-cm_dt = confusion_matrix(y_test, y_pred_dt)
+Grafik berikut digunakan untuk membandingkan performa Decision Tree, Naive Bayes, dan Support Vector Machine berdasarkan metrik accuracy, precision, recall, dan F1-score.
 
-sns.heatmap(
-    cm_dt,
-    annot=True,
-    fmt='d',
-    cmap='Blues',
-    xticklabels=label_encoder.classes_,
-    yticklabels=label_encoder.classes_
-)
-
-plt.title('Confusion Matrix - Decision Tree')
-plt.xlabel('Predicted')
-plt.ylabel('Actual')
-plt.show()
-```
-
-Contoh visualisasi perbandingan performa model:
-
-```python
-evaluation_melted = evaluation_results.melt(
-    id_vars='Model',
-    value_vars=['Accuracy', 'Precision', 'Recall', 'F1-Score'],
-    var_name='Metric',
-    value_name='Score'
-)
-
-plt.figure(figsize=(10, 6))
-sns.barplot(data=evaluation_melted, x='Model', y='Score', hue='Metric')
-plt.title('Perbandingan Performa Model')
-plt.xlabel('Model')
-plt.ylabel('Score')
-plt.ylim(0, 1)
-plt.xticks(rotation=15)
-plt.legend(title='Metric')
-plt.show()
-```
-
-Seluruh grafik evaluasi dapat dilihat pada file notebook.
+![Perbandingan Model](images/perbandingan-model.png)
 
 ---
 
 ## Hasil Evaluasi Model
 
-| Model                  |  Accuracy | Precision |    Recall |  F1-Score |
-| ---------------------- | --------: | --------: | --------: | --------: |
-| Decision Tree          | isi hasil | isi hasil | isi hasil | isi hasil |
-| Naive Bayes            | isi hasil | isi hasil | isi hasil | isi hasil |
-| Support Vector Machine | isi hasil | isi hasil | isi hasil | isi hasil |
+| Model                  | Accuracy | Precision | Recall | F1-Score |
+| ---------------------- | -------: | --------: | -----: | -------: |
+| Decision Tree          |   94.75% |    94.26% | 95.30% |   94.78% |
+| Naive Bayes            |   92.60% |    93.20% | 91.90% |   92.55% |
+| Support Vector Machine |   95.85% |    98.31% | 93.30% |   95.74% |
 
 ---
 
@@ -254,13 +207,9 @@ Seluruh grafik evaluasi dapat dilihat pada file notebook.
 
 Berdasarkan hasil evaluasi, ketiga model berhasil digunakan untuk melakukan klasifikasi buah Orange dan Grapefruit.
 
-Model terbaik ditentukan berdasarkan nilai accuracy, precision, recall, dan F1-score tertinggi dari hasil evaluasi yang telah dilakukan.
+Hasil evaluasi menunjukkan bahwa model **Support Vector Machine** memperoleh nilai accuracy tertinggi sebesar **95.85%**. Selain itu, model SVM juga memiliki precision tertinggi sebesar **98.31%** dan F1-score sebesar **95.74%**.
 
-Dari hasil perbandingan ketiga model, model dengan performa terbaik adalah:
-
-**isi nama model terbaik di sini**
-
-Model tersebut dipilih karena memiliki nilai evaluasi yang paling baik dibandingkan model lainnya.
+Dengan demikian, model terbaik pada project ini adalah **Support Vector Machine**, karena memiliki performa paling baik dibandingkan Decision Tree dan Naive Bayes berdasarkan nilai accuracy dan F1-score.
 
 ---
 
@@ -311,14 +260,4 @@ Nama: Syahir Mohamad Ramdhan
 Mata Kuliah: Machine Learning / Pembelajaran Mesin
 Tugas: Ujian Tengah Semester
 
-````
-
-Yang nanti lu isi manual cuma bagian ini brok:
-
-```text
-1. link-repository-github
-2. tabel hasil evaluasi model
-3. nama model terbaik di bagian kesimpulan
-````
-
-Kalau mau README makin bagus, lu bisa screenshot grafik dari notebook terus simpan ke folder `images/`, tapi **nggak wajib**. Untuk UTS, versi ini udah aman dan rapi.
+```
